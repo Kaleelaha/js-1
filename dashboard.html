@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SkillSwapPro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"> -->
+</head>
+
+<body>
+
+    <nav class="dashboard-nav">
+        <div class="logo">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            SkillSwapPro
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button id="themeBtn">🌙</button>
+            <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+    </nav>
+
+  
+
+    <div class="dashboard-container">
+    
+        <div class="welcome-card" data-aos="fade-up">
+            <h1>Welcome Back 👋</h1>
+            <p>Learn, Teach and Grow with the SkillSwapPro Community.</p>
+        </div>
+
+        <div class="profile-widget" data-aos="zoom-in">
+            <img src="data:image/jpeg;base64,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" alt="Profile">
+            <h2 id="userName">SkillSwap User</h2>
+        <p>Knowledge Exchange Enthusiast</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="stat-box" data-aos="fade-up">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h2 id="teachCount">0</h2>
+                <p>Skills Teaching</p>
+            </div>
+            <div class="stat-box" data-aos="fade-up">
+                <i class="fa-solid fa-book-open"></i>
+                <h2 id="learnCount">0</h2>
+                <p>Skills Learning</p>
+            </div>
+            <div class="stat-box" data-aos="fade-up">
+                <i class="fa-solid fa-chart-line"></i>
+                <h2>100%</h2>
+                <p>Growth Score</p>
+            </div>
+        </div>
+
+  
+        <div class="skills-section">
+            <div class="skill-card" data-aos="fade-right">
+                <h2>Skills I Can Teach</h2>
+                <div class="input-area">
+                    <input type="text" id="teachInput" placeholder="Add a skill">
+                    <button onclick="addTeachSkill()">Add</button>
+                </div>
+                <div id="teachSkills" class="skill-list"></div>
+            </div>
+
+            <div class="skill-card" data-aos="fade-left">
+                <h2>Skills I Want To Learn</h2>
+                <div class="input-area">
+                    <input type="text" id="learnInput" placeholder="Add a skill">
+                    <button onclick="addLearnSkill()">Add</button>
+                </div>
+                <div id="learnSkills" class="skill-list"></div>
+            </div>
+
+        </div>
+
+        <div class="search-section" data-aos="fade-up">
+            <h2>Search Skills</h2>
+            <input type="text" id="searchSkill" placeholder="Search skill..." onkeyup="searchSkills()">
+        </div>
+
+        <section class="matches" data-aos="fade-up">
+            <h2>Recommended Matches</h2>
+            <div class="match-grid">
+                <div class="match-card">
+                    <h3>Arun Kumar</h3>
+                    <p>Teaches React.js</p>
+                    <span>90% Match</span>
+                    <br><br>
+                    <button onclick="connectUser('Arun Kumar')">Connect</button>
+                </div>
+
+                <div class="match-card">
+                    <h3>Rahul</h3>
+                    <p>Teaches Flutter</p>
+                    <span>85% Match</span>
+                    <br><br>
+                    <button onclick="connectUser('Rahul')">Connect</button>
+                </div>
+                <div class="match-card">
+                    <h3>Priya</h3>
+                    <p>Teaches UI/UX Design</p>
+                    <span>95% Match</span>
+                    <br><br>
+                    <button onclick="connectUser('Priya')">Connect</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script> -->
+
+</body>
+
+</html>
